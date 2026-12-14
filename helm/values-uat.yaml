@@ -38,7 +38,7 @@ microservice-chart:
       OTEL_EXPORTER_OTLP_HEADERS: elastic-otel-token-header
   image:
     repository: pagopaucommonacr.azurecr.io/pagopaacaservice
-    tag: "0.8.1"
+    tag: "0.8.2"
     pullPolicy: Always
   livenessProbe:
     httpGet:
@@ -97,6 +97,7 @@ microservice-chart:
           type: Utilization # Allowed types are 'Utilization' or 'AverageValue'
           value: "70"
   envConfig:
+    JAVA_OPTS: "-XX:-UseBASE64Intrinsics"
     DEFAULT_LOGGING_LEVEL: "info"
     APP_LOGGING_LEVEL: "info"
     WEB_LOGGING_LEVEL: "off"
